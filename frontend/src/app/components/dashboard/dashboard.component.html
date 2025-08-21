@@ -1,0 +1,93 @@
+<div class="dashboard-container">
+  <header>
+    <h1>Welcome, {{ username }}!</h1>
+    <button (click)="logout()">Logout</button>
+  </header>
+
+  <main>
+    <section class="weather-section">
+      <h2>Current Weather</h2>
+      <div class="input-group">
+        <input type="text" [(ngModel)]="city" placeholder="Enter city name">
+        <button (click)="getWeatherByCity()">Get Weather by City</button>
+      </div>
+      <div class="input-group">
+        <input type="number" [(ngModel)]="lat" placeholder="Latitude">
+        <input type="number" [(ngModel)]="lon" placeholder="Longitude">
+        <button (click)="getWeatherByCoordinates()">Get Weather by Coordinates</button>
+      </div>
+      <app-weather-display [weather]="currentWeather"></app-weather-display>
+    </section>
+
+    <section class="forecast-section">
+      <h2>5-Day Forecast</h2>
+      <div class="input-group">
+        <input type="text" [(ngModel)]="city" placeholder="Enter city name">
+        <button (click)="getForecast()">Get Forecast</button>
+      </div>
+      <app-forecast-display [forecasts]="forecastData"></app-forecast-display>
+    </section>
+
+    <section class="alerts-section">
+      <h2>Severe Weather Alerts</h2>
+      <div class="input-group">
+        <input type="number" [(ngModel)]="lat" placeholder="Latitude">
+        <input type="number" [(ngModel)]="lon" placeholder="Longitude">
+        <button (click)="getAlerts()">Get Alerts</button>
+      </div>
+      <app-alerts-display [alerts]="alertsData"></app-alerts-display>
+    </section>
+
+    <section class="historical-section">
+      <h2>Historical Weather</h2>
+      <div class="input-group">
+        <input type="text" [(ngModel)]="city" placeholder="Enter city name">
+        <input type="date" [(ngModel)]="startDate" placeholder="Start Date">
+        <input type="date" [(ngModel)]="endDate" placeholder="End Date">
+        <button (click)="getHistoricalWeatherByCity()">Get Historical by City</button>
+      </div>
+      <div class="input-group">
+        <input type="number" [(ngModel)]="lat" placeholder="Latitude">
+        <input type="number" [(ngModel)]="lon" placeholder="Longitude">
+        <input type="date" [(ngModel)]="startDate" placeholder="Start Date">
+        <input type="date" [(ngModel)]="endDate" placeholder="End Date">
+        <button (click)="getHistoricalWeatherByCoordinates()">Get Historical by Coordinates</button>
+      </div>
+      <app-historical-weather-display [historicalData]="historicalWeatherData"></app-historical-weather-display>
+    </section>
+
+    <section class="favorites-section">
+      <h2>Favorite Locations</h2>
+      <div class="input-group">
+        <input type="text" [(ngModel)]="newFavoriteLocation" placeholder="Add new favorite location">
+        <button (click)="addFavoriteLocation()">Add</button>
+      </div>
+      <ul>
+        <li *ngFor="let loc of favoriteLocations">
+          {{ loc }} <button (click)="removeFavoriteLocation(loc)">Remove</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="preferences-section">
+      <h2>User Preferences</h2>
+      <div>
+        <label for="tempUnit">Temperature Unit:</label>
+        <select id="tempUnit" [(ngModel)]="selectedTemperatureUnit" (change)="updateTemperatureUnit()">
+          <option value="CELSIUS">Celsius</option>
+          <option value="FAHRENHEIT">Fahrenheit</option>
+        </select>
+        <p>Current: {{ temperatureUnit }}</p>
+      </div>
+      <div>
+        <label for="windUnit">Wind Speed Unit:</label>
+        <select id="windUnit" [(ngModel)]="selectedWindSpeedUnit" (change)="updateWindSpeedUnit()">
+          <option value="m/s">m/s</option>
+          <option value="km/h">km/h</option>
+          <option value="mph">mph</option>
+        </select>
+        <p>Current: {{ windSpeedUnit }}</p>
+      </div>
+    </section>
+  </main>
+</div>

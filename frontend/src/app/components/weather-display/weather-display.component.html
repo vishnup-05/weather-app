@@ -1,0 +1,8 @@
+<div *ngIf="weather" class="weather-card">
+  <h3>Current Weather</h3>
+  <p>Description: {{ weather.description }}</p>
+  <p>Temperature: {{ weather.temperature | number:'1.0-0' }}°C</p>
+</div>
+<div *ngIf="!weather">
+  <p>No weather data available.</p>
+</div>

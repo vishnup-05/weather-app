@@ -1,0 +1,12 @@
+<div *ngIf="historicalData && historicalData.length > 0" class="historical-container">
+  <h3>Historical Data</h3>
+  <div *ngFor="let data of historicalData" class="historical-item">
+    <p>City: {{ data.city }}</p>
+    <p>Description: {{ data.description }}</p>
+    <p>Temperature: {{ data.temperature | number:'1.0-0' }}°C</p>
+    <p>Timestamp: {{ data.timestamp | date:'medium' }}</p>
+  </div>
+</div>
+<div *ngIf="!historicalData || historicalData.length === 0">
+  <p>No historical weather data available.</p>
+</div>

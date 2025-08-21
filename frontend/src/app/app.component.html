@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <a routerLink="/dashboard" class="logo">Weather App</a>
+  <div class="nav-links">
+    <ng-container *ngIf="!isLoggedIn()">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-container>
+    <ng-container *ngIf="isLoggedIn()">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a (click)="logout()">Logout</a>
+    </ng-container>
+  </div>
+</nav>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

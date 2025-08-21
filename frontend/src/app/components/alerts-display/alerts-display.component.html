@@ -1,0 +1,13 @@
+<div *ngIf="alerts && alerts.length > 0" class="alerts-container">
+  <h3>Alerts</h3>
+  <div *ngFor="let alert of alerts" class="alert-item">
+    <p>Sender: {{ alert.sender_name }}</p>
+    <p>Event: {{ alert.event }}</p>
+    <p>Description: {{ alert.description }}</p>
+    <p>Start: {{ alert.start * 1000 | date:'medium' }}</p>
+    <p>End: {{ alert.end * 1000 | date:'medium' }}</p>
+  </div>
+</div>
+<div *ngIf="!alerts || alerts.length === 0">
+  <p>No severe weather alerts.</p>
+</div>

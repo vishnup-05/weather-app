@@ -1,0 +1,11 @@
+<div *ngIf="forecasts && forecasts.length > 0" class="forecast-container">
+  <h3>Forecast</h3>
+  <div *ngFor="let forecast of forecasts" class="forecast-item">
+    <p>Date/Time: {{ forecast.dt * 1000 | date:'medium' }}</p>
+    <p>Temperature: {{ forecast.temperature | number:'1.0-0' }}°C</p>
+    <p>Description: {{ forecast.description }}</p>
+  </div>
+</div>
+<div *ngIf="!forecasts || forecasts.length === 0">
+  <p>No forecast data available.</p>
+</div>
